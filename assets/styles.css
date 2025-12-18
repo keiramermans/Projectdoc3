@@ -1,0 +1,357 @@
+
+/* =========================
+   Fonts
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+/* =========================
+   Base
+========================= */
+body {
+    background: linear-gradient(135deg, #64002D 0%, #9E788F 100%);
+    color: #fff !important;
+    height: auto;
+    min-height: 100vh;
+    font-family: 'Merriweather', serif;
+}
+
+pre {
+    overflow: hidden;
+    font-size: 0.75em;
+}
+
+/* =========================
+   Links
+========================= */
+a {
+    font-weight: bold;
+}
+
+a:hover {
+    background-color: #F3E9E9;
+    color: #ffffff;
+}
+
+/* =========================
+   Layout
+========================= */
+.container {
+    max-width: 65vw;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================
+   Headings
+========================= */
+.title {
+    color: #fff !important;
+    font-family: 'merriweather', serif;
+    font-size: 0.5em;        /* iets kleiner */
+    font-weight: bold;
+    text-transform: capitalize;
+    margin-top: 2rem;
+    margin-left: 0.5rem;     /* iets naar rechts */
+}
+
+h1 {
+    color: #fff !important;
+    font-family: 'merriweather', serif;
+    text-transform: uppercase;
+    font-size: 2.5em !important;
+    margin-left: 0.5rem !important;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    color: #fff !important;
+    font-family: 'merriweather', serif;
+    margin-left: 0.5rem !important;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.small-heading {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================
+   Iframes (perfectly centered)
+========================= */
+.iframe-section {
+    --frame-scale: 0.8;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* ✔ exact in het midden */
+    gap: 0.25rem;
+    margin: 0.5rem 0;
+    margin-left: 10rem;
+}
+
+.iframe-section .frame-wrap {
+    width: calc(960px * var(--frame-scale));
+    height: calc(540px * var(--frame-scale));
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.iframe-section iframe {
+    width: 960px;
+    height: 540px;
+    border: none;
+    display: block;
+
+    transform: scale(var(--frame-scale));
+    transform-origin: top center; /* ✔ visueel perfect gecentreerd */
+}
+/* =========================
+   Global image centering
+========================= */
+img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* =========================
+   Multiple images side by side
+========================= */
+.image-pair {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+
+.image-pair img {
+    max-width: 45%;
+    height: auto;
+    margin: 0; /* override global centering */
+}
+/* Force same alignment for section headings + text */
+.title,
+p {
+    margin-left: 0.5rem !important;
+}
+.iframe-wrapper {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.iframe-wrapper.show {
+  visibility: visible;
+  height: auto; /* keeps original iframe height */
+}
+
+.iframe-wrapper iframe {
+  /* DO NOT set width/height here */
+  border: none;
+}
+.iframe-btn {
+font-family: 'Alata', sans-serif;
+  padding: 0.75rem 1.75rem;
+  color: white;
+  margin-bottom: 0rem;
+  font-size: 1rem;
+  font-weight: 600;
+
+  transition: 
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.2s ease;
+}
+
+
+.iframe-btn:active {
+  transform: translateY(0);
+}
+
+.iframe-btn:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+.iframe-section {
+  text-align: left;
+}
+.iframe-btn {
+  justify-content: flex-start;
+  text-align: left;
+
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+/* =========================
+   IFRAME BUTTONS (NAV STYLE)
+   ========================= */
+
+.iframe-btn {
+    position: relative;
+    display: inline-block;
+
+    padding: 12px 22px;
+    line-height: 1.05;
+
+    font-family: 'Alata', sans-serif;
+    font-weight: 600;
+
+    color: #fff; /* default */
+    background: none;
+    border: none;
+    outline: none;
+
+    cursor: pointer;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    z-index: 3;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* pink radial glow */
+.iframe-btn::before {
+    content: "";
+    position: absolute;
+    top: var(--y, 50%);
+    left: var(--x, 50%);
+    transform: translate(-50%, -50%);
+
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(circle,
+        rgba(232, 0, 103, 0.8) 0%,
+        rgba(232, 0, 103, 0.35) 35%,
+        rgba(232, 0, 103, 0.1) 65%,
+        transparent 100%
+    );
+
+    filter: blur(12px);
+    transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+/* hover state = identical to nav */
+.iframe-btn.hovering {
+    transform: scale(1.15);
+    color: #000; /* 🔥 BLACK LETTERS */
+}
+
+.iframe-btn.hovering::before {
+    width: 160px;
+    height: 160px;
+    opacity: 1;
+}
+
+/* spacing (tight like nav) */
+.iframe-btn {
+    margin-bottom: 0.4rem;
+}
+/* Force iframe buttons to align left */
+.iframe-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.iframe-btn {
+    align-self: flex-start;
+    text-align: left;
+}
+
+/* Trek iframe buttons verder naar links */
+.iframe-stack {
+    margin-left: -8rem; /* pas aan indien nodig */
+}
+.iframe-btn {
+    margin-bottom: 0rem; /* extra compact */
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+.iframe-wrapper {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+}
+
+.iframe-wrapper.show {
+  visibility: visible;
+  height: auto;
+}
+.image-pair {
+    display: flex;
+    flex-direction: column; /* ⬇️ onder elkaar */
+    align-items: flex-start;
+    gap: 1rem; /* ruimte tussen de blokken */
+}
+.image-pair .iframe-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.image-pair img {
+    width: 300px;
+    max-width: none;
+    height: auto;
+}
+/* =========================
+   IMAGE MODAL / LIGHTBOX
+   ========================= */
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+
+    z-index: 1000;
+}
+
+.image-modal.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.image-modal img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+/* Close button */
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 300;
+
+    cursor: pointer;
+}
+
